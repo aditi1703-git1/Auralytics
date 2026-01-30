@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "08515c88c411644c",
+    "session_id": "SESSION_20251105_154044_79098039",
+    "timestamp": "2025-11-05T15:40:44.657284",
+    "event_type": "analysis_started",
+    "severity": "INFO",
+    "user_id": "test_user",
+    "project_id": "test-auralytics",
+    "metadata": {
+      "case_id": "TEST_001",
+      "audio_file": "test.wav"
+    }
+  },
+  {
+    "event_id": "1ca16b6e9cd7a2ee",
+    "session_id": "SESSION_20251105_154044_79098039",
+    "timestamp": "2025-11-05T15:40:44.657284",
+    "event_type": "tampering_detected",
+    "severity": "WARNING",
+    "user_id": "system",
+    "project_id": "test-auralytics",
+    "metadata": {
+      "confidence": 0.87,
+      "segments": 2
+    }
+  },
+  {
+    "event_id": "9e94a034be3ce89e",
+    "session_id": "SESSION_20251105_154044_79098039",
+    "timestamp": "2025-11-05T15:40:44.658274",
+    "event_type": "model_inference",
+    "severity": "INFO",
+    "user_id": "system",
+    "project_id": "test-auralytics",
+    "metadata": {
+      "model_id": "test_model_v1",
+      "accuracy": 0.95
+    }
+  }
+]

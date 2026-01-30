@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-check-circle"></i> Analysis Results
+                </h4>
+            </div>
+            <div class="card-body">
+                <div id="loadingSection">
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3">Loading results...</p>
+                    </div>
+                </div>
+
+                <div id="resultsSection" style="display: none;">
+                    <!-- Case Info -->
+                    <div class="mb-4">
+                        <h5 class="border-bottom pb-2">Case Information</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Case ID:</strong> <span id="caseId"></span></p>
+                                <p><strong>Job ID:</strong> <small class="text-muted" id="jobId"></small></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Status:</strong> <span id="status"></span></p>
+                                <p><strong>Completed:</strong> <span id="completedAt"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speaker Verification Results -->
+                    <div id="speakerResults" class="mb-4" style="display: none;">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-person-badge"></i> Speaker Verification
+                        </h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Verdict</h6>
+                                        <p class="fs-4" id="speakerVerdict"></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Similarity Score</h6>
+                                        <div class="progress" style="height: 30px;">
+                                            <div id="similarityBar" class="progress-bar" role="progressbar" style="width: 0%">
+                                                <span id="similarityScore"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Confidence</h6>
+                                    <p id="speakerConfidence"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transcription Results -->
+                    <div id="transcriptionResults" class="mb-4" style="display: none;">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-mic"></i> Transcription
+                        </h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Transcript</h6>
+                                <div class="bg-light p-3 rounded">
+                                    <p id="transcript" class="mb-0"></p>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <p><strong>Word Count:</strong> <span id="wordCount"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Confidence:</strong> <span id="transcriptConfidence"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tampering Detection Results -->
+                    <div id="tamperingResults" class="mb-4" style="display: none;">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-shield-exclamation"></i> Tampering Detection
+                        </h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h6>Verdict</h6>
+                                        <p class="fs-4" id="tamperingVerdict"></p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6>Confidence</h6>
+                                        <p id="tamperingConfidence"></p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6>Tampered Percentage</h6>
+                                        <p id="tamperedPercentage"></p>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <h6>Tampered Segments</h6>
+                                        <p id="tamperedSegments"></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Total Segments</h6>
+                                        <p id="totalSegments"></p>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <h6 class="mb-3">
+                                        <i class="bi bi-graph-up"></i> Tampering Timeline Visualization
+                                    </h6>
+                                    <div class="text-center bg-light p-3 rounded">
+                                        <img id="timelineGraph" class="img-fluid rounded shadow-sm"
+                                             alt="Tampering Timeline" style="max-width: 100%; height: auto;">
+                                        <div id="graphError" class="text-muted mt-3" style="display: none;">
+                                            <i class="bi bi-exclamation-circle"></i>
+                                            Timeline visualization not available
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" id="downloadGraph">
+                                            <i class="bi bi-download"></i> Download Timeline Graph
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Reports -->
+                    <div class="mb-4">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-download"></i> Download Forensic Reports
+                        </h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <p class="text-muted mb-3">
+                                    <i class="bi bi-info-circle"></i>
+                                    Download the complete forensic analysis report in your preferred format
+                                </p>
+                                <div class="d-grid gap-2 d-md-flex">
+                                    <button type="button" class="btn btn-success btn-lg" id="downloadJson">
+                                        <i class="bi bi-file-earmark-code"></i> Download JSON
+                                    </button>
+                                    <button type="button" class="btn btn-info btn-lg" id="downloadTxt">
+                                        <i class="bi bi-file-earmark-text"></i> Download TXT
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-lg" id="downloadPdf">
+                                        <i class="bi bi-file-earmark-pdf"></i> Download PDF
+                                    </button>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        Reports include: Speaker verification, transcription, tampering detection,
+                                        AI-generated explanations, and timeline visualizations
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="/analyze" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> New Analysis
+                        </a>
+                        <a href="/history" class="btn btn-outline-secondary">
+                            <i class="bi bi-clock-history"></i> View History
+                        </a>
+                    </div>
+                </div>
+
+                <div id="errorSection" style="display: none;">
+                    <div class="alert alert-danger">
+                        <h5 class="alert-heading">
+                            <i class="bi bi-exclamation-triangle"></i> Error
+                        </h5>
+                        <p id="errorMessage"></p>
+                    </div>
+                    <a href="/analyze" class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/results.js') }}"></script>
+{% endblock %}
+

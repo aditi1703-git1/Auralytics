@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Test - Auralytics</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .success {
+            background: rgba(76, 175, 80, 0.3);
+            border-left: 5px solid #4CAF50;
+        }
+        .info {
+            background: rgba(33, 150, 243, 0.3);
+            border-left: 5px solid #2196F3;
+        }
+        a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .btn-secondary {
+            background: #2196F3;
+        }
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+        ul {
+            line-height: 2;
+        }
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Server is Working!</h1>
+        
+        <div class="status success">
+            <h2>🎉 Success!</h2>
+            <p>If you can see this page, the Flask server is running correctly!</p>
+        </div>
+
+        <div class="status info">
+            <h2>📍 Server Information</h2>
+            <ul>
+                <li><strong>Status:</strong> Running</li>
+                <li><strong>URL:</strong> <code>http://localhost:5000</code></li>
+                <li><strong>Debug Mode:</strong> Enabled</li>
+                <li><strong>IBM Services:</strong> Connected</li>
+            </ul>
+        </div>
+
+        <div class="status info">
+            <h2>🚀 Next Steps</h2>
+            <p>Now that you've confirmed the server is working, try these pages:</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/" class="btn">🏠 Home Page</a>
+                <a href="/analyze" class="btn btn-secondary">🔬 Analysis Page</a>
+            </div>
+        </div>
+
+        <div class="status info">
+            <h2>🔧 If Analysis Page Doesn't Load</h2>
+            <p>Try these steps:</p>
+            <ol>
+                <li>Press <code>Ctrl + Shift + Delete</code> to clear cache</li>
+                <li>Press <code>Ctrl + F5</code> to hard refresh</li>
+                <li>Press <code>F12</code> to open console and check for errors</li>
+                <li>Try opening in Incognito mode (<code>Ctrl + Shift + N</code>)</li>
+            </ol>
+        </div>
+
+        <div class="status success">
+            <h2>✨ Individual Module Execution Ready!</h2>
+            <p>The new features are ready:</p>
+            <ul>
+                <li>✅ Individual module buttons (R1, R2, R3, R4)</li>
+                <li>✅ Detailed logging in console</li>
+                <li>✅ Progress tracking per module</li>
+                <li>✅ Better error handling</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        console.log('✅ Test page loaded successfully!');
+        console.log('Server is running at: http://localhost:5000');
+        console.log('If you can see this, JavaScript is working!');
+    </script>
+</body>
+</html>
+

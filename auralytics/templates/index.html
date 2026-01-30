@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Hero Section -->
+        <div class="hero-section text-center py-5 mb-4">
+            <h1 class="display-3 fw-bold mb-3">
+                <i class="bi bi-soundwave text-primary"></i>
+                AURALYTICS
+            </h1>
+            <p class="lead text-muted mb-4">
+                {{ system_info.description }}
+            </p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a href="/analyze" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-play-circle"></i> Start New Analysis
+                </a>
+                <a href="/history" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="bi bi-clock-history"></i> View History
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <!-- IBM Services Status -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-cloud-check"></i> IBM AI Services Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="service-status">
+                            {% if ibm_status.speech_to_text %}
+                                <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                                <h6 class="mt-2">IBM Speech-to-Text</h6>
+                                <span class="badge bg-success">ENABLED</span>
+                            {% else %}
+                                <i class="bi bi-x-circle-fill text-warning fs-1"></i>
+                                <h6 class="mt-2">IBM Speech-to-Text</h6>
+                                <span class="badge bg-warning">NOT CONFIGURED</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-status">
+                            {% if ibm_status.granite_ai %}
+                                <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                                <h6 class="mt-2">IBM Granite AI</h6>
+                                <span class="badge bg-success">ENABLED</span>
+                            {% else %}
+                                <i class="bi bi-x-circle-fill text-warning fs-1"></i>
+                                <h6 class="mt-2">IBM Granite AI</h6>
+                                <span class="badge bg-warning">NOT CONFIGURED</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-status">
+                            {% if ibm_status.governance %}
+                                <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                                <h6 class="mt-2">IBM Watsonx.governance</h6>
+                                <span class="badge bg-success">ENABLED</span>
+                            {% else %}
+                                <i class="bi bi-x-circle-fill text-warning fs-1"></i>
+                                <h6 class="mt-2">IBM Watsonx.governance</h6>
+                                <span class="badge bg-warning">NOT CONFIGURED</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Analysis Modules -->
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm module-card">
+            <div class="card-body text-center">
+                <div class="module-icon mb-3">
+                    <i class="bi bi-person-badge fs-1 text-primary"></i>
+                </div>
+                <h5 class="card-title">Speaker Verification</h5>
+                <p class="card-text text-muted">
+                    Verify speaker identity using voice biometrics and detect AI synthesis or mimicry.
+                </p>
+                <ul class="list-unstyled text-start small">
+                    <li><i class="bi bi-check text-success"></i> Voice feature extraction</li>
+                    <li><i class="bi bi-check text-success"></i> Similarity analysis</li>
+                    <li><i class="bi bi-check text-success"></i> AI synthesis detection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm module-card">
+            <div class="card-body text-center">
+                <div class="module-icon mb-3">
+                    <i class="bi bi-mic fs-1 text-success"></i>
+                </div>
+                <h5 class="card-title">Transcription</h5>
+                <p class="card-text text-muted">
+                    Convert speech to text with IBM Watson Speech-to-Text integration.
+                </p>
+                <ul class="list-unstyled text-start small">
+                    <li><i class="bi bi-check text-success"></i> IBM STT integration</li>
+                    <li><i class="bi bi-check text-success"></i> Disfluency detection</li>
+                    <li><i class="bi bi-check text-success"></i> Confidence scoring</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm module-card">
+            <div class="card-body text-center">
+                <div class="module-icon mb-3">
+                    <i class="bi bi-shield-exclamation fs-1 text-danger"></i>
+                </div>
+                <h5 class="card-title">Tampering Detection</h5>
+                <p class="card-text text-muted">
+                    Detect audio manipulation using ML-powered analysis and forensic techniques.
+                </p>
+                <ul class="list-unstyled text-start small">
+                    <li><i class="bi bi-check text-success"></i> Spectral analysis</li>
+                    <li><i class="bi bi-check text-success"></i> Timeline visualization</li>
+                    <li><i class="bi bi-check text-success"></i> ML-based detection</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm module-card">
+            <div class="card-body text-center">
+                <div class="module-icon mb-3">
+                    <i class="bi bi-file-earmark-text fs-1 text-info"></i>
+                </div>
+                <h5 class="card-title">Report Generation</h5>
+                <p class="card-text text-muted">
+                    Generate comprehensive forensic reports with IBM Granite AI explanations.
+                </p>
+                <ul class="list-unstyled text-start small">
+                    <li><i class="bi bi-check text-success"></i> JSON, TXT, PDF formats</li>
+                    <li><i class="bi bi-check text-success"></i> AI-generated insights</li>
+                    <li><i class="bi bi-check text-success"></i> Audit trail logging</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <!-- Features -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-stars"></i> Key Features
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>IBM AI Integration:</strong> Real IBM Watson services
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>Modular Architecture:</strong> Run modules independently or as pipeline
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>ML-Powered Detection:</strong> Advanced machine learning models
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>Forensic Grade:</strong> Built for legal and forensic use
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>AI Explanations:</strong> IBM Granite-powered forensic reasoning
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>Comprehensive Reports:</strong> Multiple output formats
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>Audit Logging:</strong> Complete governance trail
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <strong>Easy to Use:</strong> Web UI and CLI interfaces
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

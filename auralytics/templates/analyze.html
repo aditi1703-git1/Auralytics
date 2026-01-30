@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block title %}New Analysis{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-play-circle"></i> New Forensic Analysis
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="analysisForm">
+                    <!-- Case Information -->
+                    <div class="mb-4">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-folder"></i> Case Information
+                        </h5>
+                        <div class="mb-3">
+                            <label for="caseId" class="form-label">Case ID</label>
+                            <input type="text" class="form-control" id="caseId" 
+                                   placeholder="Leave empty for auto-generated ID">
+                            <div class="form-text">Optional: Provide a unique case identifier</div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Files -->
+                    <div class="mb-4">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-file-earmark-music"></i> Audio Files
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <label for="evidenceFile" class="form-label">
+                                Evidence Audio <span class="text-danger">*</span>
+                            </label>
+                            <input type="file" class="form-control" id="evidenceFile" 
+                                   accept=".wav,.mp3,.flac,.ogg,.m4a,.aac" required>
+                            <div class="form-text">
+                                Supported formats: WAV, MP3, FLAC, OGG, M4A, AAC (Max 100MB)
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="referenceFile" class="form-label">
+                                Reference Audio (Optional)
+                            </label>
+                            <input type="file" class="form-control" id="referenceFile" 
+                                   accept=".wav,.mp3,.flac,.ogg,.m4a,.aac">
+                            <div class="form-text">
+                                Required for speaker verification. Known sample from claimed speaker.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Mode Selection -->
+                    <div class="mb-4">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-gear"></i> Analysis Mode
+                        </h5>
+
+                        <div class="btn-group w-100 mb-3" role="group">
+                            <input type="radio" class="btn-check" name="analysisMode" id="modeAll" value="all" checked>
+                            <label class="btn btn-outline-primary" for="modeAll">
+                                <i class="bi bi-play-circle"></i> Run All Modules
+                            </label>
+
+                            <input type="radio" class="btn-check" name="analysisMode" id="modeIndividual" value="individual">
+                            <label class="btn btn-outline-success" for="modeIndividual">
+                                <i class="bi bi-list-check"></i> Run Individually
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- All Modules Mode -->
+                    <div id="allModesSection" class="mb-4">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-check-all"></i> Select Modules to Run
+                        </h5>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="enableSpeaker" checked>
+                            <label class="form-check-label" for="enableSpeaker">
+                                <strong>Speaker Verification (R1)</strong>
+                                <div class="text-muted small">Verify speaker identity and detect AI synthesis</div>
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="enableTranscription" checked>
+                            <label class="form-check-label" for="enableTranscription">
+                                <strong>Transcription (R2)</strong>
+                                <div class="text-muted small">Convert speech to text using IBM Watson STT</div>
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="enableTampering" checked>
+                            <label class="form-check-label" for="enableTampering">
+                                <strong>Tampering Detection (R3)</strong>
+                                <div class="text-muted small">Detect audio manipulation and editing</div>
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="noisyAudio">
+                            <label class="form-check-label" for="noisyAudio">
+                                <strong>Noisy Audio Mode</strong>
+                                <div class="text-muted small">Enable enhanced processing for low-quality audio</div>
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="quickMode" checked>
+                            <label class="form-check-label" for="quickMode">
+                                <strong>Quick Mode (Recommended)</strong>
+                                <div class="text-muted small">
+                                    <i class="bi bi-lightning-fill text-warning"></i>
+                                    Skip AI explanation generation for faster results
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                <i class="bi bi-play-circle"></i> Start Full Analysis
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Individual Modules Mode -->
+                    <div id="individualModesSection" class="mb-4" style="display: none;">
+                        <h5 class="border-bottom pb-2">
+                            <i class="bi bi-list-check"></i> Run Modules Individually
+                        </h5>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Individual Mode:</strong> Run each module separately.
+                            Results will be displayed immediately after each module completes.
+                        </div>
+
+                        <!-- R1: Speaker Verification -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-person-check"></i> R1: Speaker Verification
+                                </h6>
+                                <p class="card-text small text-muted">
+                                    Compare evidence audio with reference audio to verify speaker identity
+                                </p>
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-success" id="runR1Btn">
+                                        <i class="bi bi-play-fill"></i> Run Speaker Verification
+                                    </button>
+                                </div>
+                                <div id="r1Status" class="mt-2" style="display: none;">
+                                    <div class="progress">
+                                        <div id="r1Progress" class="progress-bar progress-bar-striped progress-bar-animated"
+                                             role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small id="r1StatusText" class="text-muted"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- R2: Transcription -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-file-text"></i> R2: Transcription
+                                </h6>
+                                <p class="card-text small text-muted">
+                                    Convert speech to text using IBM Watson Speech-to-Text
+                                </p>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="r2NoisyMode">
+                                    <label class="form-check-label" for="r2NoisyMode">
+                                        <small>Noisy Audio Mode</small>
+                                    </label>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-info" id="runR2Btn">
+                                        <i class="bi bi-play-fill"></i> Run Transcription
+                                    </button>
+                                </div>
+                                <div id="r2Status" class="mt-2" style="display: none;">
+                                    <div class="progress">
+                                        <div id="r2Progress" class="progress-bar bg-info progress-bar-striped progress-bar-animated"
+                                             role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small id="r2StatusText" class="text-muted"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- R3: Tampering Detection -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-shield-exclamation"></i> R3: Tampering Detection
+                                </h6>
+                                <p class="card-text small text-muted">
+                                    Detect audio manipulation and editing using ML algorithms
+                                </p>
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-warning" id="runR3Btn">
+                                        <i class="bi bi-play-fill"></i> Run Tampering Detection
+                                    </button>
+                                </div>
+                                <div id="r3Status" class="mt-2" style="display: none;">
+                                    <div class="progress">
+                                        <div id="r3Progress" class="progress-bar bg-warning progress-bar-striped progress-bar-animated"
+                                             role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small id="r3StatusText" class="text-muted"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- R4: Report Generation -->
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-file-earmark-text"></i> R4: Generate Report
+                                </h6>
+                                <p class="card-text small text-muted">
+                                    Generate comprehensive forensic report from all analysis results
+                                </p>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="r4QuickMode" checked>
+                                    <label class="form-check-label" for="r4QuickMode">
+                                        <small>Quick Mode (Skip AI Explanation)</small>
+                                    </label>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-danger" id="runR4Btn">
+                                        <i class="bi bi-play-fill"></i> Generate Report
+                                    </button>
+                                </div>
+                                <div id="r4Status" class="mt-2" style="display: none;">
+                                    <div class="progress">
+                                        <div id="r4Progress" class="progress-bar bg-danger progress-bar-striped progress-bar-animated"
+                                             role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small id="r4StatusText" class="text-muted"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View Results Button -->
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="button" class="btn btn-primary btn-lg" id="viewResultsBtn" style="display: none;">
+                                <i class="bi bi-eye"></i> View All Results
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                    </div>
+                </form>
+
+                <!-- Progress Section (Hidden Initially) -->
+                <div id="progressSection" class="mt-4" style="display: none;">
+                    <div class="alert alert-info">
+                        <h5 class="alert-heading">
+                            <i class="bi bi-hourglass-split"></i> Analysis in Progress
+                        </h5>
+                        <p class="mb-2">Case ID: <strong id="progressCaseId"></strong></p>
+                        <p class="mb-2">Job ID: <small id="progressJobId" class="text-muted"></small></p>
+                        
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 0%">0%</div>
+                        </div>
+                        
+                        <p class="mb-0">
+                            <small id="progressStatus">Initializing...</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IBM Services Info -->
+        <div class="card shadow mt-4">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">
+                    <i class="bi bi-info-circle"></i> IBM AI Services
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        {% if ibm_status.speech_to_text %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <small class="d-block">Speech-to-Text</small>
+                        {% else %}
+                            <i class="bi bi-x-circle text-warning"></i>
+                            <small class="d-block text-muted">Speech-to-Text</small>
+                        {% endif %}
+                    </div>
+                    <div class="col-4">
+                        {% if ibm_status.granite_ai %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <small class="d-block">Granite AI</small>
+                        {% else %}
+                            <i class="bi bi-x-circle text-warning"></i>
+                            <small class="d-block text-muted">Granite AI</small>
+                        {% endif %}
+                    </div>
+                    <div class="col-4">
+                        {% if ibm_status.governance %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <small class="d-block">Governance</small>
+                        {% else %}
+                            <i class="bi bi-x-circle text-warning"></i>
+                            <small class="d-block text-muted">Governance</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+<script src="{{ url_for('static', filename='js/individual_modules.js') }}"></script>
+{% endblock %}
+

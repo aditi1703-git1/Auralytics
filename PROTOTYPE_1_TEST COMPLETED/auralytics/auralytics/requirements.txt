@@ -1,0 +1,75 @@
+# Auralytics - Forensic Audio Analysis System
+# Python Dependencies
+# Version 2.0.0 - With Layer 1 ML Integration
+
+# ============================================================================
+# REQUIRED PACKAGES (Layer 2 - Forensic Workflow)
+# ============================================================================
+
+# Core Audio Processing
+numpy>=1.21.0
+librosa>=0.10.0
+soundfile>=0.12.0
+scipy>=1.7.0
+
+# Data Processing
+pandas>=1.3.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Machine Learning (Required for Layer 1 and R3 ML detection)
+scikit-learn>=1.0.0
+
+# ============================================================================
+# RECOMMENDED PACKAGES (Enhanced Features)
+# ============================================================================
+
+# ML Models for Layer 1 (Highly Recommended)
+lightgbm>=3.3.0  # Primary ML model for tampering detection
+xgboost>=1.7.0   # Alternative ML model
+
+# Speech Recognition (Recommended for R2)
+SpeechRecognition>=3.10.0
+
+# PDF Generation (Recommended for R4)
+reportlab>=4.0.0
+
+# HTTP Requests (for AI API integration)
+requests>=2.28.0
+
+# ============================================================================
+# OPTIONAL PACKAGES - META LAYERS
+# ============================================================================
+
+# Vector Database for RAG (Choose one)
+# chromadb>=0.4.0  # Recommended for local deployment
+# pinecone-client>=2.2.0  # For cloud deployment
+# weaviate-client>=3.20.0  # For hybrid search
+
+# Sentence Transformers for RAG embeddings
+# sentence-transformers>=2.2.0  # Required if using RAG
+
+# ============================================================================
+# OPTIONAL PACKAGES - ADDITIONAL FEATURES
+# ============================================================================
+
+# Interactive Visualizations
+# plotly>=5.14.0
+
+# Audio Input
+# pyaudio>=0.2.13  # For microphone input
+
+# Additional Audio Processing
+# noisereduce>=3.0.0  # Advanced noise reduction
+# pydub>=0.25.0  # Audio format conversion
+
+# Development Tools
+# pytest>=7.0.0  # For testing
+# black>=23.0.0  # Code formatting
+# flake8>=6.0.0  # Linting
+
+# Jupyter for analysis
+# jupyter>=1.0.0
+# ipython>=8.0.0
+
