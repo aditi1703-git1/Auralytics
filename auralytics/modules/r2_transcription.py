@@ -478,7 +478,7 @@ class TranscriptionModule:
                 return {k: make_json_safe(v) for k, v in data.items()}
             elif isinstance(data, list):
                 return [make_json_safe(v) for v in data]
-            elif isinstance(data, (np.bool_,np.bool8)):
+            elif isinstance(data, (np.bool_,)):
                 return bool(data)
             elif isinstance(data,(np.integer, np.int32, np.int64)):
                 return int(data)

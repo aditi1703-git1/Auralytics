@@ -246,7 +246,7 @@ class GraniteAI:
                 return [make_json_safe(v) for v in data]
             elif isinstance(data ,np.ndarray):
                 return data.tolist()
-            elif isinstance(data, (np.bool_, np.bool8)):
+            elif isinstance(data, (np.bool_,)):
                 return bool(data)
             elif isinstance(data, (np.integer, np.int32, np.int64)):
                 return int(data)
@@ -254,7 +254,7 @@ class GraniteAI:
                 return float(data)
             else:
                 return data
-            
+
         safe_results = make_json_safe(analysis_results)
         """Generate cache key from inputs"""
         content = json.dumps(safe_results, sort_keys=True) + context
@@ -278,7 +278,7 @@ class GraniteAI:
                     if data.size > max_array_len:
                         return data.flatten()[:max_array_len].tolist() + [f"... ({data.size - max_array_len} more values)"]
                     return data.tolist()
-                elif isinstance(data, (np.bool_, np.bool8)):
+                elif isinstance(data, (np.bool_,)):
                     return bool(data)
                 elif isinstance(data, (np.integer, np.int32, np.int64)):
                     return int(data)

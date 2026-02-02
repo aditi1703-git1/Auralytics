@@ -33,8 +33,8 @@ def make_json_safe(data):
         return {k: make_json_safe(v) for k, v in data.items()}
     elif isinstance(data, list):
         return [make_json_safe(v) for v in data]
-    elif isinstance(data, (np.bool_, np.bool8)):
-        return bool(data)
+            elif isinstance(data, (np.bool_,)):
+                return bool(data)
     elif isinstance(data, (np.integer, np.int32, np.int64)):
         return int(data)
     elif isinstance(data, (np.floating, np.float32, np.float64)):
@@ -532,5 +532,13 @@ if __name__ == '__main__':
      
     # Disable auto-reloader to prevent analysis_jobs from being cleared
     # use_reloader=False keeps the in-memory job dictionary intact
-    app.run(debug=True, host='0.0.0.0', port=5000, use_reloader=False)
+    # Try port 5000 first, fallback to 5001 if in use
+    import socket
+    def is_port_in_use(port):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            return s.connect_ex(('localhost', port)) == 0
+    
+    port = 5000 if not is_port_in_use(5000) else 5001
+    print(f"🚀 Starting server on port {port}")
+    app.run(debug=True, host='0.0.0.0', port=port, use_reloader=False)
 
